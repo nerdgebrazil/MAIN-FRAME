@@ -15,11 +15,12 @@
 
 local CFG = {
     -- Link encurtado (Linkvertise / Work.ink / etc) que leva ate a pagina que gera a key.
-    GET_KEY_URL = nil, -- UNSET: nuu, depende do seu encurtador
+    GET_KEY_URL = "https://work.ink/3gJ8/script-main-frame-petal-hub",
     -- A key fixa que aparece na pagina final do encurtador (a mesma para todos).
-    STATIC_KEY  = nil, -- UNSET: nuu, voce escolhe a key
+    STATIC_KEY  = "NF$#AS312@!DFSW", -- case-sensitive, igual a pagina final
     -- URL (raw) do codigo principal do Aether, baixado so depois da key correta.
-    SCRIPT_URL  = nil, -- UNSET: nuu, depende de onde voce hospedar o script
+    -- assuncao: branch "main" e arquivo na raiz do repo (confira abrindo o link no navegador)
+    SCRIPT_URL  = "https://raw.githubusercontent.com/nerdgebrazil/MAIN-FRAME/main/Aether_v3_1.lua",
     KEY_FILE    = "aether_key.txt",
     COOLDOWN    = 2,   -- segundos entre tentativas
 }

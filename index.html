@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether - Key</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#10111a; color:#e6e8f2; font-family:system-ui,sans-serif; }
+  .card { background:#1a1c28; border:1px solid #30344a; border-top:3px solid #00aeff;
+          border-radius:10px; padding:28px; width:min(92vw,420px); text-align:center; }
+  h1 { margin:0 0 6px; font-size:22px; color:#00aeff; letter-spacing:2px; }
+  p { margin:0 0 18px; color:#969ab0; font-size:14px; }
+  code { display:block; padding:14px; background:#10111a; border-radius:8px; font-size:18px;
+         word-break:break-all; user-select:all; }
+  button { margin-top:16px; padding:10px 22px; border:0; border-radius:8px; background:#008cd2;
+           color:#fff; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>AETHER</h1>
+    <p>Sua key:</p>
+    <code id="k">NF$#AS312@!DFSW</code>
+    <button id="b">Copiar key</button>
+  </div>
+  <script>
+    document.getElementById("b").addEventListener("click", function () {
+      var t = document.getElementById("k").textContent;
+      var btn = this;
+      var done = function () { btn.textContent = "Copiado!"; };
+      if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done); }
+      else { var r = document.createRange(); r.selectNodeContents(document.getElementById("k"));
+             var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); done(); }
+    });
+  </script>
+</body>
+</html>
